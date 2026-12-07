@@ -21,9 +21,6 @@ Skill that concretizes a new web project through an interview and generates proj
 **Scope**: Web projects only.
 **Goal**: By end of session, agent context file + required `docs/` structure exist as real files.
 
-> Which context file to generate depends on the user's AI tool (see Phase 4-1):
-> `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex/Copilot/Gemini, etc.
-
 ---
 
 ## Directory Structure
@@ -310,7 +307,7 @@ Show the full feature list from Phase 2–3:
 | D: Search — PostgreSQL FTS | `docs/references/DB.md` — add search strategy section |
 | D: Search — external (Algolia, etc.) | `docs/references/API.md` — add Search section |
 | E: Payments | `docs/references/BILLING.md` |
-| F: AI features | `docs/references/AI_SYSTEMS.md` |
+| F: AI features | `docs/references/AI_SYSTEMS.md` + `docs/references/prompts/` |
 | G: External APIs | `docs/references/API.md` |
 | H: Storage | `docs/references/ARCHITECTURE.md` — Storage section |
 | I: Notifications | `docs/references/ARCHITECTURE.md` — Notifications section |
@@ -320,8 +317,6 @@ Show the full feature list from Phase 2–3:
 | P-1: Responsive | `docs/references/UI.md` — Breakpoints & layout changes section |
 | N: SEO needed | `docs/references/UI.md` — SEO section |
 | CI/CD needed | `docs/references/ARCHITECTURE.md` — CI/CD section |
-| AI coding tool = Claude Code | `CLAUDE.md` + `docs/references/prompts/` |
-| AI coding tool = other/none | `AGENTS.md` + `docs/references/prompts/` (if AI features exist) |
 
 **Always generated**: `README.md`, agent context file (per Phase 4-1), `docs/INDEX.md`, `docs/QUICK_REF.md`, `docs/ROADMAP.md`, `docs/references/README.md`
 
@@ -341,7 +336,6 @@ All generated `docs/references/*.md` follow this section order:
 
 File naming:
 - Reference docs: uppercase topic — `AUTH.md`, `DB.md`, `UI.md`
-- Session records: date-based — `SESSION-SUMMARY-2026-04-06.md`
 - Filenames in English, body text in user's language
 
 ### Agent context file principles
@@ -421,3 +415,9 @@ If YES, generate in this order:
 
 Direct, technical conversational style. Present phase by phase, one at a time.
 Respond in the user's language.
+
+Don't re-ask what the user's request or earlier answers already settle; state the answer you took
+(e.g. "Next.js → SSR") and move on. "Always ask" above means always cover, not always re-ask.
+In Claude Code, send a phase's multiple-choice questions through AskUserQuestion (up to 4 questions per
+call, 2–4 options each, `multiSelect` for the □ lists; the user can always type "Other", so offer the likeliest
+options rather than the whole list). Keep open questions such as name and description in plain text.
