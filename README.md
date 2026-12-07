@@ -34,10 +34,9 @@ The skill generates the right context file based on your AI tool:
 | Agent | Generated file |
 |-------|----------------|
 | Claude Code | `CLAUDE.md` |
-| OpenAI Codex | `AGENTS.md` |
-| GitHub Copilot | `AGENTS.md` |
-| Gemini CLI | `AGENTS.md` |
-| Cursor | `AGENTS.md` + `.cursorrules` suggested |
+| OpenAI Codex / GitHub Copilot / Cursor / Cline | `AGENTS.md` |
+| Gemini CLI | `AGENTS.md` + `.gemini/settings.json` pointing Gemini at it |
+| Several, including Claude Code | `AGENTS.md` + `CLAUDE.md` that imports it (`@AGENTS.md`) |
 | None / not sure | `AGENTS.md` (most universal) |
 
 ## Install

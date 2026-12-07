@@ -288,24 +288,14 @@ Show the full feature list from Phase 2–3:
 
 | Q5 Answer | File generated |
 |-----------|----------------|
-| Claude Code | `CLAUDE.md` |
-| Codex / Copilot / Gemini | `AGENTS.md` |
-| Cursor | `AGENTS.md` + `.cursorrules` suggested |
-| None / not sure | Present the options and recommend |
+| Claude Code only | `CLAUDE.md` |
+| Codex / Copilot / Cursor / Cline | `AGENTS.md` |
+| Gemini CLI | `AGENTS.md` + `.gemini/settings.json` with `{"context": {"fileName": "AGENTS.md"}}` (Gemini reads only `GEMINI.md` by default) |
+| Several tools, Claude Code among them | `AGENTS.md` + a `CLAUDE.md` containing `@AGENTS.md` (Claude Code ignores `AGENTS.md` once any `CLAUDE.md` exists) |
+| None / not sure | Show this table and let them pick; if still unsure, `AGENTS.md` |
 
-> Content is the same regardless of filename — only the filename changes to match what each agent reads.
-> Write the file following `references/AGENTS_MD_GUIDE.md`.
->
-> **If the user doesn't specify an AI tool, or says "not sure":**
-> Present a short recommendation like this:
->
-> "Which AI coding tool will you use? This decides the context filename:
-> - **Claude Code** → `CLAUDE.md`
-> - **Codex / Copilot / Gemini** → `AGENTS.md`
-> - **Not sure / multiple** → I'll generate `AGENTS.md` (most widely supported)
-> - **None** → I'll still generate `AGENTS.md` — useful if you adopt one later"
->
-> Then proceed with their choice. Don't silently pick one.
+Content is the same regardless of filename; only the filename changes to match what each agent reads.
+Per-agent loading rules are in `references/AGENTS_MD_GUIDE.md`.
 
 ---
 

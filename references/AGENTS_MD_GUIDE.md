@@ -4,12 +4,14 @@
 
 | Agent | Reads AGENTS.md? | Own file |
 |-------|-------------------|----------|
-| Claude Code | Yes | `CLAUDE.md` |
+| Claude Code | Only when no `CLAUDE.md` exists (v2.1.277+). Otherwise put `@AGENTS.md` in `CLAUDE.md` | `CLAUDE.md` |
 | OpenAI Codex | Yes (primary) | — |
-| GitHub Copilot | Yes (agent mode) | `.github/copilot-instructions.md` |
-| Gemini CLI | Yes | `GEMINI.md` |
-| Cursor | No | `.cursorrules` |
-| Cline | No | `.clinerules` |
+| GitHub Copilot | Yes | `.github/copilot-instructions.md` |
+| Gemini CLI | Only if `context.fileName` in `.gemini/settings.json` lists it | `GEMINI.md` |
+| Cursor | Yes | `.cursor/rules/*.mdc` (`.cursorrules` is deprecated) |
+| Cline | Yes | `.clinerules/` |
+
+Last verified: 2026-12 against each tool's docs. These loading rules change often.
 
 Put all universal project context in `AGENTS.md`. It's not an "onboarding doc" — it's **execution context for AI agents**.
 
