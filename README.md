@@ -43,7 +43,8 @@ The skill generates the right context file based on your AI tool:
 ## Install
 
 ```bash
-npx skills add rhino-ty/web-project-plan
+npx skills add rhino-ty/web-project-plan -g   # all projects (~/.claude/skills)
+npx skills add rhino-ty/web-project-plan      # this project only (.claude/skills)
 ```
 
 ## Trigger keywords
