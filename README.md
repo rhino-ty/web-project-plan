@@ -65,7 +65,7 @@ After the interview, you get a context file like this (trimmed):
 ```md
 ## Project Overview
 Taskflow: Team task management + real-time collaboration
-Stack: Next.js 15, Tailwind v4, shadcn/ui, Supabase, Drizzle ORM
+Stack: Next.js 16, Tailwind v4, shadcn/ui, Supabase, Drizzle ORM
 
 ## Commands
 dev:        pnpm dev

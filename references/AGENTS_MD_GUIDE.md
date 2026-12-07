@@ -22,6 +22,8 @@ Good: "`src/components/ui/` is shadcn only — DO NOT modify directly"
 
 > **Note**: Conditional section examples below use Supabase/Next.js as defaults.
 > Replace service names, paths, and commands to match the stack confirmed in Phase 4-1.
+> Next.js 16 renamed `middleware.ts` to `proxy.ts` (Last verified: 2026-12). On Next.js 15 or
+> earlier, or if the project still relies on the Edge runtime, write `middleware.ts` instead.
 
 ---
 
@@ -117,7 +119,7 @@ Only add when the feature exists. Examples use Supabase/Next.js — **replace to
 ## Auth
 Provider: [Confirmed auth service]
 Session: [Session check location]
-Route protection: [Method — middleware / HOC / layout, etc.]
+Route protection: [Method — proxy.ts (Next.js 16+) / middleware / HOC / layout, etc.]
 Auth-required APIs must verify session on server
 ```
 
@@ -126,7 +128,7 @@ Example (Supabase):
 ## Auth
 Provider: Supabase Auth (email + social)
 Session: @/lib/supabase/server.ts createClient()
-Route protection: middleware.ts
+Route protection: proxy.ts
 ```
 
 Example (NextAuth):
@@ -134,7 +136,7 @@ Example (NextAuth):
 ## Auth
 Provider: NextAuth.js (GitHub + Google)
 Session: getServerSession() — call directly in server components / API routes
-Route protection: middleware.ts matcher config
+Route protection: proxy.ts matcher config
 ```
 
 ---
@@ -194,7 +196,7 @@ Prompts: docs/references/prompts/
 ## Auth
 ...
 Roles: [Role list — admin / user / guest, etc.]
-Permission check: [Middleware / Server Action / both]
+Permission check: [Proxy / Server Action / both]
 Admin routes: /admin/* — protected by separate layout
 ```
 
@@ -343,7 +345,7 @@ Workflows: .github/workflows/
 ```md
 ## Project Overview
 Taskflow: Team task management + real-time collaboration
-Stack: Next.js 15, Tailwind v4, shadcn/ui, Supabase, Drizzle ORM
+Stack: Next.js 16, Tailwind v4, shadcn/ui, Supabase, Drizzle ORM
 
 ## Commands
 dev:        pnpm dev
@@ -389,7 +391,7 @@ ANTHROPIC_API_KEY               # Server-only
 ## Auth
 Provider: Supabase Auth (email + social)
 Session: @/lib/supabase/server.ts createClient()
-Route protection: middleware.ts
+Route protection: proxy.ts
 Unauthenticated dashboard access → redirect to /login
 
 ## Database
@@ -438,5 +440,5 @@ If over 150 lines, delegate details to dedicated docs in `docs/references/` and 
 ```md
 ## Auth
 → Details: docs/references/AUTH.md
-Key: Supabase Auth, session check in server.ts, route protection in middleware.ts
+Key: Supabase Auth, session check in server.ts, route protection in proxy.ts
 ```

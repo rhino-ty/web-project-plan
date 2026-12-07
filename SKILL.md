@@ -228,12 +228,17 @@ If existing stack provided, align with it.
 Only add rows relevant to feature answers.
 
 **Framework selection guide** (based on Phase 1 answers):
-- SSR/SSG needed + React → **Next.js 15 (App Router)**
+- SSR/SSG needed + React → **Next.js 16 (App Router)**
 - SSR/SSG needed + Vue → **Nuxt 3**
 - SPA + React → **Vite + React**
 - SPA + Vue → **Vite + Vue**
 - Static content focused → **Astro**
-- Not sure → Default to Next.js 15 (most versatile)
+- Not sure → Default to Next.js 16 (most versatile)
+
+> Last verified: 2026-12 (Next.js 16.5 is current). If a web tool is available, check the
+> current major on nextjs.org/blog before proposing; don't copy the number above if a newer major exists.
+> Next.js 16 renamed `middleware.ts` to `proxy.ts` (exported function `proxy`, Node.js runtime only).
+> Generated docs say `proxy.ts` for Next.js 16+ projects, unless the project must stay on the Edge runtime.
 
 ```
 ## Proposed Stack
@@ -241,7 +246,7 @@ Only add rows relevant to feature answers.
 | Area          | Choice                      | Why  |
 |---------------|-----------------------------|------|
 | Pkg Manager   | pnpm                        | ...  | ← Phase 1-6 answer
-| Frontend      | Next.js 15 (App Router)     | ...  | ← guide above
+| Frontend      | Next.js 16 (App Router)     | ...  | ← guide above
 | Styling       | Tailwind v4 + shadcn/ui     | ...  |
 | Auth          | Supabase Auth               | ...  | ← if B = Yes
 | DB            | Supabase (PostgreSQL)       | ...  | ← if A = Yes
