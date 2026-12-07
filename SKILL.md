@@ -229,7 +229,7 @@ Only add rows relevant to feature answers.
 
 **Framework selection guide** (based on Phase 1 answers):
 - SSR/SSG needed + React → **Next.js 16 (App Router)**
-- SSR/SSG needed + Vue → **Nuxt 3**
+- SSR/SSG needed + Vue → **Nuxt 4** (Nuxt 3 reached end of life on 2026-07-31)
 - SPA + React → **Vite + React**
 - SPA + Vue → **Vite + Vue**
 - Static content focused → **Astro**
