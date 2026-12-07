@@ -23,7 +23,7 @@ Bad: "Write clean code"
 Good: "`src/components/ui/` is shadcn only — DO NOT modify directly"
 
 > **Note**: Conditional section examples below use Supabase/Next.js as defaults.
-> Replace service names, paths, and commands to match the stack confirmed in Phase 4-1.
+> Replace service names, paths, and commands to match the stack confirmed in Phase 4-2.
 > Next.js 16 renamed `middleware.ts` to `proxy.ts` (Last verified: 2026-12). On Next.js 15 or
 > earlier, or if the project still relies on the Edge runtime, write `middleware.ts` instead.
 
@@ -317,7 +317,7 @@ Max file size: [limit]
 Unsubscribe: must handle on component unmount
 ```
 
-### Testing (Phase 4-3: Testing strategy exists)
+### Testing (Phase 4-1: Testing strategy exists)
 ```md
 ## Testing
 Unit: [Vitest / Jest] — [test file location]
@@ -335,7 +335,7 @@ Coverage target: business logic (lib/, hooks/) focused
 
 ---
 
-### CI/CD (Phase 4-3: CI/CD exists)
+### CI/CD (Phase 4-1: CI/CD exists)
 ```md
 ## CI/CD
 Provider: [GitHub Actions / GitLab CI / other]

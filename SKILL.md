@@ -21,7 +21,7 @@ Skill that concretizes a new web project through an interview and generates proj
 **Scope**: Web projects only.
 **Goal**: By end of session, agent context file + required `docs/` structure exist as real files.
 
-> Which context file to generate depends on the user's AI tool (see Phase 4-3):
+> Which context file to generate depends on the user's AI tool (see Phase 4-1):
 > `CLAUDE.md` for Claude Code, `AGENTS.md` for Codex/Copilot/Gemini, etc.
 
 ---
@@ -30,7 +30,7 @@ Skill that concretizes a new web project through an interview and generates proj
 
 ```
 README.md
-AGENTS.md or CLAUDE.md # Agent context file (see Phase 4-3 for which one)
+AGENTS.md or CLAUDE.md # Agent context file (see Phase 4-1 for which one)
 docs/
   INDEX.md             # Document map
   QUICK_REF.md         # Commands & env vars cheatsheet
@@ -221,9 +221,34 @@ Q. Interaction requirements?
 
 ### Phase 4 — Stack & MVP Scope
 
-#### 4-1. Stack Proposal
+#### 4-1. Deploy & Dev Environment
 
-Propose stack based on Phase 1–3 answers.
+```
+1. Deploy platform? (Vercel / Railway / AWS / other)
+2. CI/CD pipeline? (GitHub Actions / other / none)
+3. Testing strategy?
+   → Unit only / Unit + E2E / none
+   → E2E tool: Playwright / Cypress
+4. Monorepo vs single repo?
+5. AI coding tool(s)? (Claude Code / Codex / Cursor / Copilot / Gemini / Cline / several / none)
+```
+
+**Agent context file generation** (based on Q5 answer):
+
+| Q5 Answer | File generated |
+|-----------|----------------|
+| Claude Code only | `CLAUDE.md` |
+| Codex / Copilot / Cursor / Cline | `AGENTS.md` |
+| Gemini CLI | `AGENTS.md` + `.gemini/settings.json` with `{"context": {"fileName": "AGENTS.md"}}` (Gemini reads only `GEMINI.md` by default) |
+| Several tools, Claude Code among them | `AGENTS.md` + a `CLAUDE.md` containing `@AGENTS.md` (Claude Code ignores `AGENTS.md` once any `CLAUDE.md` exists) |
+| None / not sure | Show this table and let them pick; if still unsure, `AGENTS.md` |
+
+Content is the same regardless of filename; only the filename changes to match what each agent reads.
+Per-agent loading rules are in `references/AGENTS_MD_GUIDE.md`.
+
+#### 4-2. Stack Proposal
+
+Propose stack based on Phase 1–3 and 4-1 answers.
 If existing stack provided, align with it.
 Only add rows relevant to feature answers.
 
@@ -257,13 +282,13 @@ Only add rows relevant to feature answers.
 | Notifications | Resend / FCM                | ...  | ← if I = Yes
 | Payments      | Stripe / Toss Payments      | ...  | ← if E = Yes
 | i18n          | next-intl                   | ...  | ← if K = Yes
-| Testing       | Vitest + Playwright         | ...  | always
-| Deploy        | Vercel                      | ...  |
+| Testing       | Vitest + Playwright         | ...  | ← 4-1 Q3 (omit if none)
+| Deploy        | Vercel                      | ...  | ← 4-1 Q1
 ```
 
 **"Anything you'd like to change?"** — Confirm or revise, then finalize stack.
 
-#### 4-2. MVP Scope Cut
+#### 4-3. MVP Scope Cut
 
 Show the full feature list from Phase 2–3:
 
@@ -271,31 +296,6 @@ Show the full feature list from Phase 2–3:
 
 - **v1 (Must)** → `docs/ROADMAP.md` confirmed section
 - **v2+ (Later)** → `docs/ROADMAP.md` backlog section
-
-#### 4-3. Deploy & Dev Environment
-
-```
-1. Deploy platform? (Vercel / Railway / AWS / other)
-2. CI/CD pipeline? (GitHub Actions / other / none)
-3. Testing strategy?
-   → Unit only / Unit + E2E / none
-   → E2E tool: Playwright / Cypress
-4. Monorepo vs single repo?
-5. AI coding tool? (Claude Code / Codex / Cursor / Copilot / Gemini / none)
-```
-
-**Agent context file generation** (based on Q5 answer):
-
-| Q5 Answer | File generated |
-|-----------|----------------|
-| Claude Code only | `CLAUDE.md` |
-| Codex / Copilot / Cursor / Cline | `AGENTS.md` |
-| Gemini CLI | `AGENTS.md` + `.gemini/settings.json` with `{"context": {"fileName": "AGENTS.md"}}` (Gemini reads only `GEMINI.md` by default) |
-| Several tools, Claude Code among them | `AGENTS.md` + a `CLAUDE.md` containing `@AGENTS.md` (Claude Code ignores `AGENTS.md` once any `CLAUDE.md` exists) |
-| None / not sure | Show this table and let them pick; if still unsure, `AGENTS.md` |
-
-Content is the same regardless of filename; only the filename changes to match what each agent reads.
-Per-agent loading rules are in `references/AGENTS_MD_GUIDE.md`.
 
 ---
 
@@ -323,7 +323,7 @@ Per-agent loading rules are in `references/AGENTS_MD_GUIDE.md`.
 | AI coding tool = Claude Code | `CLAUDE.md` + `docs/references/prompts/` |
 | AI coding tool = other/none | `AGENTS.md` + `docs/references/prompts/` (if AI features exist) |
 
-**Always generated**: `README.md`, agent context file (per Phase 4-3), `docs/INDEX.md`, `docs/QUICK_REF.md`, `docs/ROADMAP.md`, `docs/references/README.md`
+**Always generated**: `README.md`, agent context file (per Phase 4-1), `docs/INDEX.md`, `docs/QUICK_REF.md`, `docs/ROADMAP.md`, `docs/references/README.md`
 
 ---
 
@@ -375,7 +375,7 @@ Append this section verbatim at the end of the generated `CLAUDE.md` / `AGENTS.m
 
 [Always generated]
 README.md
-CLAUDE.md or AGENTS.md   ← depends on AI tool (Phase 4-3)
+CLAUDE.md or AGENTS.md   ← depends on AI tool (Phase 4-1)
 docs/
   INDEX.md
   QUICK_REF.md
@@ -405,7 +405,7 @@ If YES, generate in this order:
    or `AGENTS.md` (only `docs/`, `.git` and similar are allowed), and `create-vite` offers to delete everything but `.git`.
    It also gives the context file real commands to list. If the user declines, generate as planned, mark the
    commands as not yet runnable, and tell them to scaffold in a new folder or move these files aside first.
-1. Agent context file — Read `references/AGENTS_MD_GUIDE.md`, then write `CLAUDE.md` or `AGENTS.md` per Phase 4-3, applying the "Agent context file principles" in Document Writing Rules.
+1. Agent context file — Read `references/AGENTS_MD_GUIDE.md`, then write `CLAUDE.md` or `AGENTS.md` per Phase 4-1, applying the "Agent context file principles" in Document Writing Rules.
    - If the file already exists, merge instead of overwriting. `create-next-app` 16.2+ ships an `AGENTS.md`
      whose Next.js section sits between `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->`,
      plus a `CLAUDE.md` containing `@AGENTS.md`. Keep that block and import line as they are and write
