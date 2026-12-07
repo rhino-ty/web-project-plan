@@ -179,11 +179,16 @@ Prompts: docs/references/prompts/
 Cost awareness: minimize unnecessary API calls
 ```
 
+Model IDs go stale fast. Write the exact ID the project actually calls, taken from the provider's
+current model list at generation time (Anthropic: platform.claude.com/docs/en/about-claude/models/overview).
+When recommending a model, name a tier ("the most capable model available", "the fast, low-cost tier")
+rather than a version number. The IDs in the examples below were current as of 2026-12 (Last verified: 2026-12).
+
 Example (Anthropic):
 ```md
 ## AI
 Provider: Anthropic
-Model: claude-sonnet-4-20250514
+Model: claude-sonnet-5-5
 Client: @/lib/ai/client.ts
 Streaming: Vercel AI SDK
 Prompts: docs/references/prompts/
@@ -399,7 +404,7 @@ DB: Supabase (PostgreSQL) / ORM: Drizzle
 Schema: src/lib/db/schema.ts / Migration: pnpm db:migrate
 
 ## AI
-Provider: Anthropic / Model: claude-sonnet-4-20250514
+Provider: Anthropic / Model: claude-sonnet-5-5
 Client: @/lib/ai/client.ts / Streaming: Vercel AI SDK
 Prompts: docs/references/prompts/
 
