@@ -1,0 +1,20 @@
+{
+  "name": "web-project-plan",
+  "version": "2.2.0",
+  "description": "Structured interview that scaffolds a new web-app project plan: stack, scope, AGENTS.md and milestones.",
+  "author": {
+    "name": "Taeyeon Yoon",
+    "url": "https://github.com/rhino-ty"
+  },
+  "homepage": "https://github.com/rhino-ty/web-project-plan",
+  "repository": "https://github.com/rhino-ty/web-project-plan",
+  "license": "MIT",
+  "keywords": [
+    "planning",
+    "nextjs",
+    "scaffold"
+  ],
+  "skills": [
+    "./"
+  ]
+}

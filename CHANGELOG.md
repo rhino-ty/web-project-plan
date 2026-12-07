@@ -17,5 +17,7 @@ and the version in `SKILL.md` (`metadata.version`) follows [Semantic Versioning]
 - The agent context file is merged, not overwritten, when `create-next-app` (16.2+) has already generated `AGENTS.md` / `CLAUDE.md`.
 
 ### Added
+
+- `.claude-plugin/plugin.json`, so the skill installs as a Claude Code plugin from the `rhino-ty/skills` marketplace.
 - `.gitignore` for OS and editor files.
 - This changelog. Versions before 2.2.0 are in the git log.

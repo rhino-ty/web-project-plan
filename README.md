@@ -47,6 +47,13 @@ npx skills add rhino-ty/web-project-plan -g   # all projects (~/.claude/skills)
 npx skills add rhino-ty/web-project-plan      # this project only (.claude/skills)
 ```
 
+Or as a Claude Code plugin, from the [rhino-ty/skills](https://github.com/rhino-ty/skills) marketplace:
+
+```
+/plugin marketplace add rhino-ty/skills
+/plugin install web-project-plan@rhino-ty
+```
+
 ## Trigger keywords
 
 | Language | Keywords |
