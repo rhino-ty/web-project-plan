@@ -409,12 +409,18 @@ docs/references/API.md ... (one-line reason each)
 
 If YES, generate in this order:
 
+0. If no app exists yet (no `package.json`), scaffold it first with the framework's official generator
+   (`create-next-app`, `nuxi init`, `create-vite`, `create-astro`) using the confirmed options, after the user OKs the command.
+   Writing docs first breaks the generator: `create-next-app` refuses a folder containing `README.md`, `CLAUDE.md`
+   or `AGENTS.md` (only `docs/`, `.git` and similar are allowed), and `create-vite` offers to delete everything but `.git`.
+   It also gives the context file real commands to list. If the user declines, generate as planned, mark the
+   commands as not yet runnable, and tell them to scaffold in a new folder or move these files aside first.
 1. Agent context file — Read `references/AGENTS_MD_GUIDE.md`, then write `CLAUDE.md` or `AGENTS.md` per Phase 4-3, applying the "Agent context file principles" in Document Writing Rules.
    - If the file already exists, merge instead of overwriting. `create-next-app` 16.2+ ships an `AGENTS.md`
      whose Next.js section sits between `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->`,
      plus a `CLAUDE.md` containing `@AGENTS.md`. Keep that block and import line as they are and write
      project content outside the markers (Next.js updates only replace what is between them).
-2. `README.md` — Project overview + confirmed stack + local run instructions
+2. `README.md` — Project overview + confirmed stack + local run instructions (replaces the generator's boilerplate README)
 3. `docs/INDEX.md` — Links to all active docs + one-line descriptions
 4. `docs/ROADMAP.md` — Based on MVP scope cut results
 5. Remaining `docs/references/*.md` — Follow section template above
