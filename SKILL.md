@@ -10,7 +10,7 @@ description: >
 license: MIT
 metadata:
   author: rhino-ty
-  version: "2.1.0"
+  version: "2.2.0"
 ---
 
 # Web Project Plan

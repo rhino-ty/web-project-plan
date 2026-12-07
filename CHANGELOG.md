@@ -1,0 +1,21 @@
+# Changelog
+
+All notable changes to this skill are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the version in `SKILL.md` (`metadata.version`) follows [Semantic Versioning](https://semver.org/).
+
+## [2.2.0] - 2026-12-07
+
+### Changed
+- Default React SSR/SSG framework is Next.js 16 (was 15), with a "Last verified: 2026-12" note.
+- Default Vue SSR framework is Nuxt 4 (Nuxt 3 reached end of life on 2026-07-31).
+- Route protection examples use `proxy.ts`, the Next.js 16 name for `middleware.ts`.
+- Example Anthropic model ID is `claude-sonnet-5-5` (was the retired `claude-sonnet-4-20250514`); the guide now says to take IDs from the provider's current list and to recommend tiers, not versions.
+- README install section shows both global (`-g`) and project scopes.
+
+### Fixed
+- The agent context file is merged, not overwritten, when `create-next-app` (16.2+) has already generated `AGENTS.md` / `CLAUDE.md`.
+
+### Added
+- `.gitignore` for OS and editor files.
+- This changelog. Versions before 2.2.0 are in the git log.
