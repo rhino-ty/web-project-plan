@@ -1,6 +1,6 @@
 {
   "name": "web-project-plan",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Structured interview that scaffolds a new web-app project plan: stack, scope, AGENTS.md and milestones.",
   "author": {
     "name": "Taeyeon Yoon",

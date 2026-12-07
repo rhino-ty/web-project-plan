@@ -4,6 +4,18 @@ All notable changes to this skill are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the version in `SKILL.md` (`metadata.version`) follows [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-07
+
+### Fixed
+- Scaffold the app with the framework's generator before writing docs: `create-next-app` refuses a folder that already has `README.md`, `CLAUDE.md` or `AGENTS.md`, and `create-vite` offers to delete it.
+- Context file per agent matches what each tool loads: Gemini CLI needs `.gemini/settings.json` to read `AGENTS.md`, Cursor and Cline read `AGENTS.md` (`.cursorrules` is deprecated), and teams mixing Claude Code with other tools get a `CLAUDE.md` that imports `@AGENTS.md`.
+- Deploy, CI and testing questions come before the stack proposal (new order: 4-1 Deploy & Dev Environment, 4-2 Stack Proposal, 4-3 MVP Scope Cut).
+- `docs/references/prompts/` is generated only for projects with AI features.
+
+### Changed
+- The interview skips questions the user already answered and uses AskUserQuestion in Claude Code.
+- The description names when not to trigger (non-web projects, features for an existing app).
+
 ## [2.2.0] - 2026-12-07
 
 ### Changed
