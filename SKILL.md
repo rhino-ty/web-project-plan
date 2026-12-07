@@ -410,6 +410,10 @@ docs/references/API.md ... (one-line reason each)
 If YES, generate in this order:
 
 1. Agent context file — Read `references/AGENTS_MD_GUIDE.md`, then write `CLAUDE.md` or `AGENTS.md` per Phase 4-3, applying the "Agent context file principles" in Document Writing Rules.
+   - If the file already exists, merge instead of overwriting. `create-next-app` 16.2+ ships an `AGENTS.md`
+     whose Next.js section sits between `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->`,
+     plus a `CLAUDE.md` containing `@AGENTS.md`. Keep that block and import line as they are and write
+     project content outside the markers (Next.js updates only replace what is between them).
 2. `README.md` — Project overview + confirmed stack + local run instructions
 3. `docs/INDEX.md` — Links to all active docs + one-line descriptions
 4. `docs/ROADMAP.md` — Based on MVP scope cut results
