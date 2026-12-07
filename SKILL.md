@@ -1,12 +1,13 @@
 ---
 name: web-project-plan
 description: >
-  Skill for planning and scaffolding new web projects through a structured interview.
-  Walks developers through features, tech stack, MVP scope, and generates
-  AGENTS.md + docs/ structure as real files. Also generates CLAUDE.md for Claude Code users.
-  Triggers on: "new project", "project setup", "pick a stack", "web project plan",
-  "새 프로젝트", "프로젝트 세팅", "スタック選定", "新しいプロジェクト",
-  "新项目", "项目搭建", "nouveau projet", "neues Projekt", "nuevo proyecto"
+  Plans and scaffolds a new web app (SPA, SSR or static site) through a structured interview
+  covering features, stack, MVP scope and deploy setup, then writes the agent context file
+  (CLAUDE.md or AGENTS.md), README and docs/ as real files. Use when someone starts a web
+  project from an idea or an empty folder: "new project", "project setup", "pick a stack",
+  "web project plan", "새 프로젝트", "프로젝트 세팅", "スタック選定", "新しいプロジェクト",
+  "新项目", "项目搭建", "nouveau projet", "neues Projekt", "nuevo proyecto".
+  Not for non-web projects (CLI, mobile, libraries) or for adding features to an existing app.
 license: MIT
 metadata:
   author: rhino-ty
